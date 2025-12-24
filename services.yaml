@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: service-paymybuddy
+  name: service-paymybuddy
+spec:
+  ports:
+  - name: service-paymybuddy
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: paymybuddy-deployment
+  type: LoadBalancer
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: service-database
+  name: service-database
+spec:
+  ports:
+  - name: service-database
+    port: 3306
+    protocol: TCP
+    targetPort: 3306
+  selector:
+    tier: database
+  type: ClusterIP
