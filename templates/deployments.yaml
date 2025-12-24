@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{ .Release.Name }}-deployment
+  name: {{ .Release.Name }}-deployment
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-deployment
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-deployment
+    spec:
+      containers:
+      - image: {{ .Values.api.image }}
+        name: {{ .Release.Name }}
+        envFrom:
+          configMapRef:
+            - {{ .Release.Name }}-configmap
+          secretKeyRef:
+            - {{ .Release.Name }}-secret

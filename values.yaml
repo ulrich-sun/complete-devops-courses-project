@@ -1,0 +1,11 @@
+api:
+  datasource:
+    url: jdbc:mysql://service-database:3306/paymybuddy
+  replicas: 2
+  image: ulrichsteve/paymybuddy:v1 
+
+
+database: 
+  database:
+  replicas: 1
+  

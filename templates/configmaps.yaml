@@ -1,0 +1,7 @@
+apiVersion: v1
+data:
+  MYSQL_DATABASE: {{ .Values.database.database }}
+  SPRING_DATASOURCE_URL: {{ .Values.api.datasource.url }}
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-configmap

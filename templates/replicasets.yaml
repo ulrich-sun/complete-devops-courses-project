@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: {{ .Release.Name }}-database
+  labels:
+    tier: {{ .Release.Name }}-database
+spec:
+  replicas: {{ .Values.database.replicas }}
+  selector:
+    matchLabels:
+      tier: {{ .Release.Name }}-database
+  template:
+    metadata:
+      labels:
+        tier: {{ .Release.Name }}-database
+    spec:
+      containers:
+      - name: {{ .Release.Name }}-database
+        image: {{ .Values.database.image }}
+        volumeMounts:
+          - name: {{ .Release.Name }}-database_volume
+            mountPath: /var/lib/mysql
+          - name: {{ .Release.Name }}-database_init
+            mountPath: /docker-entrypoint-initdb.d
+      volumes: 
+        - name: {{ .Release.Name }}-database_volume
+          hostPath:
+            path: /{{ .Release.Name }}-database_volume 
+            type: DirectoryOrCreate
+        - name: {{ .Release.Name }}-database_init 
+          hostPath:
+            path: ./initdb 
+            type: Directory
